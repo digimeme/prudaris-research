@@ -3,17 +3,31 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      release_commit:
+        description: Full Git commit to reproduce
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
   python-study:
-    runs-on: ubuntu-latest
+    # setup-python distributes the pinned interpreter for Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     env:
       MPLBACKEND: Agg
       OMP_NUM_THREADS: '1'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_commit || github.sha }}
+      - name: Verify study revision
+        env:
+          EXPECTED_COMMIT: ${{ inputs.release_commit || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          echo "Verified study commit $(git rev-parse HEAD)"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12.9'
