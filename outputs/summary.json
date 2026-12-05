@@ -1,0 +1,89 @@
+{
+  "scope": "Illustrative results from independently generated synthetic mortgages.",
+  "seed": 48713,
+  "generated_loans": 18000,
+  "trees": 24,
+  "test_reference_cases": 50,
+  "test_shap_cases": 4800,
+  "max_abs_shap_margin_residual": 9.5367431640625e-07,
+  "metrics": [
+    {
+      "model": "logistic",
+      "cohort": "development",
+      "count": 9600,
+      "events": 801,
+      "observed_rate": 0.0834375,
+      "mean_pd": 0.08343749999572181,
+      "auc": 0.801186123891334,
+      "gini": 0.6023722477826681,
+      "ks": 0.47341862562693326,
+      "brier": 0.06459232514267987,
+      "psi_vs_development": 0.0
+    },
+    {
+      "model": "logistic",
+      "cohort": "validation",
+      "count": 3600,
+      "events": 377,
+      "observed_rate": 0.10472222222222222,
+      "mean_pd": 0.09445686801234443,
+      "auc": 0.7987072360380587,
+      "gini": 0.5974144720761174,
+      "ks": 0.47163910586294955,
+      "brier": 0.07927288710585215,
+      "psi_vs_development": 0.017058763961043923
+    },
+    {
+      "model": "logistic",
+      "cohort": "test",
+      "count": 4800,
+      "events": 672,
+      "observed_rate": 0.14,
+      "mean_pd": 0.10950878358038617,
+      "auc": 0.7991480582664268,
+      "gini": 0.5982961165328535,
+      "ks": 0.46580841638981174,
+      "brier": 0.09847817548228989,
+      "psi_vs_development": 0.07382963724321406
+    },
+    {
+      "model": "xgboost",
+      "cohort": "development",
+      "count": 9600,
+      "events": 801,
+      "observed_rate": 0.0834375,
+      "mean_pd": 0.08399915284710005,
+      "auc": 0.8280235993223042,
+      "gini": 0.6560471986446084,
+      "ks": 0.506363295454497,
+      "brier": 0.06165196662111119,
+      "psi_vs_development": 0.0
+    },
+    {
+      "model": "xgboost",
+      "cohort": "validation",
+      "count": 3600,
+      "events": 377,
+      "observed_rate": 0.10472222222222222,
+      "mean_pd": 0.09477331255536733,
+      "auc": 0.7931203197179424,
+      "gini": 0.5862406394358848,
+      "ks": 0.453783359161728,
+      "brier": 0.07930837298601931,
+      "psi_vs_development": 0.015177764322257191
+    },
+    {
+      "model": "xgboost",
+      "cohort": "test",
+      "count": 4800,
+      "events": 672,
+      "observed_rate": 0.14,
+      "mean_pd": 0.10876574935663182,
+      "auc": 0.802039714262643,
+      "gini": 0.604079428525286,
+      "ks": 0.48228128460686603,
+      "brier": 0.09566814194708727,
+      "psi_vs_development": 0.05974634144596955
+    }
+  ]
+}

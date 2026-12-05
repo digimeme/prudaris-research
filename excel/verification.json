@@ -1,0 +1,164 @@
+{
+  "scope": "Illustrative synthetic mortgage verification",
+  "excel_version": "16.0",
+  "workbook_sha256": "c7561bb66ab60e28b63c7808043e7ef075642aaa075fd76dcd9e9f6a92a45bff",
+  "trees": 24,
+  "reference_cases": 50,
+  "reference_leaf_comparisons": 1200,
+  "tolerances": {
+    "logistic_margin": 1e-10,
+    "logistic_pd": 1e-12,
+    "score": 1e-08,
+    "xgb_margin": 3e-06,
+    "xgb_pd": 8e-07
+  },
+  "reference_max_absolute_error": {
+    "logistic_margin": 8.881784197001252e-16,
+    "logistic_pd": 1.1102230246251565e-16,
+    "score": 1.1368683772161603e-13,
+    "xgb_margin": 5.720648914575577e-07,
+    "xgb_pd": 6.733747592857497e-08
+  },
+  "reference_metrics": {
+    "logistic": {
+      "count": 50,
+      "events": 7,
+      "observed_rate": 0.14,
+      "mean_pd": 0.13071521125189414,
+      "brier": 0.09825421126789614,
+      "auc": 0.8205980066445182,
+      "gini": 0.6411960132890364,
+      "ks": 0.6046511627906976
+    },
+    "xgboost": {
+      "count": 50,
+      "events": 7,
+      "observed_rate": 0.14,
+      "mean_pd": 0.13308175345632256,
+      "brier": 0.09191613549245545,
+      "auc": 0.8704318936877076,
+      "gini": 0.7408637873754151,
+      "ks": 0.6478405315614617
+    }
+  },
+  "boundary_cases": 182,
+  "boundary_max_absolute_error": {
+    "logistic_margin": 4.440892098500626e-16,
+    "logistic_pd": 1.1102230246251565e-16,
+    "score": 5.684341886080802e-14,
+    "xgb_margin": 4.181056283414364e-07,
+    "xgb_pd": 5.434697741835137e-08
+  },
+  "exact_checks": [
+    "case and outcome",
+    "WoE bin",
+    "terminal node",
+    "logistic grade",
+    "XGBoost grade"
+  ],
+  "cohorts": {
+    "development": {
+      "max_absolute_error": {
+        "logistic_margin": 1.7763568394002505e-15,
+        "logistic_pd": 2.220446049250313e-16,
+        "score": 1.1368683772161603e-13,
+        "xgb_margin": 9.315554052591324e-07,
+        "xgb_pd": 1.0536051359144594e-07
+      },
+      "metrics": {
+        "logistic": {
+          "count": 9600,
+          "events": 801,
+          "observed_rate": 0.0834375,
+          "mean_pd": 0.08343749999572181,
+          "brier": 0.06459232514267987,
+          "auc": 0.801186123891334,
+          "gini": 0.6023722477826681,
+          "ks": 0.47341862562693326
+        },
+        "xgboost": {
+          "count": 9600,
+          "events": 801,
+          "observed_rate": 0.0834375,
+          "mean_pd": 0.08399915397989575,
+          "brier": 0.061651966566070526,
+          "auc": 0.8280235993223042,
+          "gini": 0.6560471986446084,
+          "ks": 0.506363295454497
+        }
+      }
+    },
+    "validation": {
+      "max_absolute_error": {
+        "logistic_margin": 1.7763568394002505e-15,
+        "logistic_pd": 2.220446049250313e-16,
+        "score": 1.1368683772161603e-13,
+        "xgb_margin": 1.0009389370679855e-06,
+        "xgb_pd": 1.0800133153077152e-07
+      },
+      "metrics": {
+        "logistic": {
+          "count": 3600,
+          "events": 377,
+          "observed_rate": 0.10472222222222222,
+          "mean_pd": 0.09445686801234442,
+          "brier": 0.07927288710585213,
+          "auc": 0.7987072360380587,
+          "gini": 0.5974144720761174,
+          "ks": 0.47163910586294955
+        },
+        "xgboost": {
+          "count": 3600,
+          "events": 377,
+          "observed_rate": 0.10472222222222222,
+          "mean_pd": 0.09477331298890457,
+          "brier": 0.07930837291526335,
+          "auc": 0.7931203197179424,
+          "gini": 0.5862406394358848,
+          "ks": 0.453783359161728
+        }
+      }
+    },
+    "test": {
+      "max_absolute_error": {
+        "logistic_margin": 1.7763568394002505e-15,
+        "logistic_pd": 2.220446049250313e-16,
+        "score": 1.1368683772161603e-13,
+        "xgb_margin": 1.0009389370679855e-06,
+        "xgb_pd": 1.0800133153077152e-07
+      },
+      "metrics": {
+        "logistic": {
+          "count": 4800,
+          "events": 672,
+          "observed_rate": 0.14,
+          "mean_pd": 0.10950878358038617,
+          "brier": 0.09847817548228989,
+          "auc": 0.7991480582664268,
+          "gini": 0.5982961165328535,
+          "ks": 0.46580841638981174
+        },
+        "xgboost": {
+          "count": 4800,
+          "events": 672,
+          "observed_rate": 0.14,
+          "mean_pd": 0.10876574921196912,
+          "brier": 0.09566814219119628,
+          "auc": 0.802039714262643,
+          "gini": 0.604079428525286,
+          "ks": 0.48228128460686603
+        }
+      }
+    }
+  },
+  "cohort_metric_tolerances": {
+    "count": 0,
+    "events": 0,
+    "observed_rate": 1e-14,
+    "mean_pd": 8e-07,
+    "brier": 8e-07,
+    "auc": 1e-05,
+    "gini": 2e-05,
+    "ks": 0.001
+  }
+}

@@ -1,0 +1,2141 @@
+{
+  "scope": "Illustrative results from independently generated synthetic mortgages.",
+  "features": [
+    "payment_burden",
+    "equity_buffer",
+    "arrears_count",
+    "reserve_months"
+  ],
+  "bins": [
+    {
+      "feature": "payment_burden",
+      "cutpoints": [
+        24,
+        34,
+        44,
+        54
+      ],
+      "woe": [
+        -0.8932374162171502,
+        -0.456594457862978,
+        -0.21908056101983978,
+        0.564655272434331,
+        0.8651099279063293
+      ],
+      "missing_woe": -0.07235358573882826,
+      "information_value": 0.37805074668868366,
+      "coefficient": 1.1628827487232574
+    },
+    {
+      "feature": "equity_buffer",
+      "cutpoints": [
+        0,
+        12,
+        25,
+        38
+      ],
+      "woe": [
+        0.7373311452000443,
+        0.44143703162940273,
+        -0.21415514572878963,
+        -0.5927726549334025,
+        -0.897362069298904
+      ],
+      "missing_woe": -0.1483184379005356,
+      "information_value": 0.35656365483826047,
+      "coefficient": 1.1315617671842504
+    },
+    {
+      "feature": "arrears_count",
+      "cutpoints": [
+        1,
+        2,
+        3
+      ],
+      "woe": [
+        -0.48500599525281735,
+        0.3166603158503101,
+        1.0000559223498364,
+        1.8463408882100132
+      ],
+      "missing_woe": -0.060023467042852746,
+      "information_value": 0.3989774911881264,
+      "coefficient": 1.1368661227940815
+    },
+    {
+      "feature": "reserve_months",
+      "cutpoints": [
+        2,
+        5,
+        9,
+        13
+      ],
+      "woe": [
+        0.5895809324711784,
+        0.2816202027560952,
+        0.07537735187924322,
+        -0.21667678332672644,
+        -0.6889691380871046
+      ],
+      "missing_woe": 0.1206692841049604,
+      "information_value": 0.15491225459247157,
+      "coefficient": 1.1486908624246108
+    }
+  ],
+  "intercept": -2.4092015124568746,
+  "score": {
+    "points_at_reference": 510,
+    "reference_odds_good_bad": 12,
+    "points_to_double_odds": 32
+  },
+  "grade_names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "grade_upper_pd": [
+    0.045,
+    0.1,
+    0.22,
+    0.4
+  ],
+  "booster": {
+    "objective": "binary:logistic",
+    "base_score": 0.11999999731779099,
+    "base_margin": -1.9924302101135254,
+    "rounds": 24,
+    "training_parameters": {
+      "objective": "binary:logistic",
+      "base_score": 0.12,
+      "max_depth": 3,
+      "eta": 0.18,
+      "min_child_weight": 10,
+      "subsample": 1.0,
+      "colsample_bytree": 1.0,
+      "lambda": 2.0,
+      "tree_method": "hist",
+      "nthread": 1,
+      "seed": 48713
+    },
+    "trees": [
+      [
+        {
+          "node": 0,
+          "feature": "arrears_count",
+          "threshold": 2.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "payment_burden",
+          "threshold": 45.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "equity_buffer",
+          "threshold": 8.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 6
+        },
+        {
+          "node": 3,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 7
+        },
+        {
+          "node": 4,
+          "feature": "equity_buffer",
+          "threshold": 9.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 10
+        },
+        {
+          "node": 5,
+          "feature": "payment_burden",
+          "threshold": 37.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 12
+        },
+        {
+          "node": 6,
+          "feature": "payment_burden",
+          "threshold": 46.0,
+          "yes": 13,
+          "no": 14,
+          "missing": 13
+        },
+        {
+          "node": 7,
+          "leaf": -0.1524815857410431
+        },
+        {
+          "node": 8,
+          "leaf": -0.08409731090068817
+        },
+        {
+          "node": 9,
+          "leaf": 0.2925221920013428
+        },
+        {
+          "node": 10,
+          "leaf": -0.09660381823778152
+        },
+        {
+          "node": 11,
+          "leaf": 0.15844476222991943
+        },
+        {
+          "node": 12,
+          "leaf": 0.624165952205658
+        },
+        {
+          "node": 13,
+          "leaf": 0.0014794805319979787
+        },
+        {
+          "node": 14,
+          "leaf": 0.2645581066608429
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "payment_burden",
+          "threshold": 46.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "arrears_count",
+          "threshold": 2.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "equity_buffer",
+          "threshold": 9.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 6
+        },
+        {
+          "node": 3,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 7
+        },
+        {
+          "node": 4,
+          "feature": "arrears_count",
+          "threshold": 3.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 10
+        },
+        {
+          "node": 5,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 12
+        },
+        {
+          "node": 6,
+          "feature": "arrears_count",
+          "threshold": 2.0,
+          "yes": 13,
+          "no": 14,
+          "missing": 13
+        },
+        {
+          "node": 7,
+          "leaf": -0.1411275714635849
+        },
+        {
+          "node": 8,
+          "leaf": -0.06927123665809631
+        },
+        {
+          "node": 9,
+          "leaf": 0.012190865352749825
+        },
+        {
+          "node": 10,
+          "leaf": 0.2678103744983673
+        },
+        {
+          "node": 11,
+          "leaf": 0.13110394775867462
+        },
+        {
+          "node": 12,
+          "leaf": 0.4152163565158844
+        },
+        {
+          "node": 13,
+          "leaf": -0.08415032923221588
+        },
+        {
+          "node": 14,
+          "leaf": 0.17679470777511597
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "equity_buffer",
+          "threshold": 9.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 2
+        },
+        {
+          "node": 1,
+          "feature": "payment_burden",
+          "threshold": 49.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "arrears_count",
+          "threshold": 2.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 5
+        },
+        {
+          "node": 3,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 8
+        },
+        {
+          "node": 4,
+          "feature": "reserve_months",
+          "threshold": 12.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 9
+        },
+        {
+          "node": 5,
+          "feature": "reserve_months",
+          "threshold": 3.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 12
+        },
+        {
+          "node": 6,
+          "feature": "equity_buffer",
+          "threshold": 27.0,
+          "yes": 13,
+          "no": 14,
+          "missing": 13
+        },
+        {
+          "node": 7,
+          "leaf": -0.10176675021648407
+        },
+        {
+          "node": 8,
+          "leaf": 0.06726729869842529
+        },
+        {
+          "node": 9,
+          "leaf": 0.293409526348114
+        },
+        {
+          "node": 10,
+          "leaf": 0.04171764478087425
+        },
+        {
+          "node": 11,
+          "leaf": -0.04293859750032425
+        },
+        {
+          "node": 12,
+          "leaf": -0.13049371540546417
+        },
+        {
+          "node": 13,
+          "leaf": 0.1349814385175705
+        },
+        {
+          "node": 14,
+          "leaf": -0.03524221107363701
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "payment_burden",
+          "threshold": 44.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "equity_buffer",
+          "threshold": 12.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 5
+        },
+        {
+          "node": 3,
+          "feature": "reserve_months",
+          "threshold": 6.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 8
+        },
+        {
+          "node": 4,
+          "feature": "equity_buffer",
+          "threshold": 23.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 10
+        },
+        {
+          "node": 5,
+          "feature": "payment_burden",
+          "threshold": 49.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 11
+        },
+        {
+          "node": 6,
+          "feature": "payment_burden",
+          "threshold": 33.0,
+          "yes": 13,
+          "no": 14,
+          "missing": 14
+        },
+        {
+          "node": 7,
+          "leaf": -0.08240469545125961
+        },
+        {
+          "node": 8,
+          "leaf": -0.14811094105243683
+        },
+        {
+          "node": 9,
+          "leaf": 0.03818870335817337
+        },
+        {
+          "node": 10,
+          "leaf": -0.11474226415157318
+        },
+        {
+          "node": 11,
+          "leaf": 0.049689024686813354
+        },
+        {
+          "node": 12,
+          "leaf": 0.26617780327796936
+        },
+        {
+          "node": 13,
+          "leaf": -0.10750416666269302
+        },
+        {
+          "node": 14,
+          "leaf": 0.016699057072401047
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "equity_buffer",
+          "threshold": 9.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 2
+        },
+        {
+          "node": 1,
+          "feature": "reserve_months",
+          "threshold": 7.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "arrears_count",
+          "threshold": 2.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 5
+        },
+        {
+          "node": 3,
+          "feature": "payment_burden",
+          "threshold": 45.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 8
+        },
+        {
+          "node": 4,
+          "feature": "payment_burden",
+          "threshold": 49.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 9
+        },
+        {
+          "node": 5,
+          "feature": "payment_burden",
+          "threshold": 28.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 12
+        },
+        {
+          "node": 6,
+          "feature": "reserve_months",
+          "threshold": 9.0,
+          "yes": 13,
+          "no": 14,
+          "missing": 14
+        },
+        {
+          "node": 7,
+          "leaf": 0.04106057807803154
+        },
+        {
+          "node": 8,
+          "leaf": 0.19847740232944489
+        },
+        {
+          "node": 9,
+          "leaf": -0.09796221554279327
+        },
+        {
+          "node": 10,
+          "leaf": 0.059391822665929794
+        },
+        {
+          "node": 11,
+          "leaf": -0.15040285885334015
+        },
+        {
+          "node": 12,
+          "leaf": -0.07294921576976776
+        },
+        {
+          "node": 13,
+          "leaf": 0.106045663356781
+        },
+        {
+          "node": 14,
+          "leaf": -0.057950690388679504
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "payment_burden",
+          "threshold": 44.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "reserve_months",
+          "threshold": 9.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 5
+        },
+        {
+          "node": 3,
+          "feature": "reserve_months",
+          "threshold": 6.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 8
+        },
+        {
+          "node": 4,
+          "feature": "equity_buffer",
+          "threshold": 24.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 9
+        },
+        {
+          "node": 5,
+          "feature": "payment_burden",
+          "threshold": 26.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 12
+        },
+        {
+          "node": 6,
+          "feature": "arrears_count",
+          "threshold": 3.0,
+          "yes": 13,
+          "no": 14,
+          "missing": 14
+        },
+        {
+          "node": 7,
+          "leaf": -0.06624385714530945
+        },
+        {
+          "node": 8,
+          "leaf": -0.13355059921741486
+        },
+        {
+          "node": 9,
+          "leaf": 0.0182388573884964
+        },
+        {
+          "node": 10,
+          "leaf": -0.10618618875741959
+        },
+        {
+          "node": 11,
+          "leaf": -0.03818940743803978
+        },
+        {
+          "node": 12,
+          "leaf": 0.12314986437559128
+        },
+        {
+          "node": 13,
+          "leaf": -0.05927301198244095
+        },
+        {
+          "node": 14,
+          "leaf": 0.10917750746011734
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "equity_buffer",
+          "threshold": 25.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "payment_burden",
+          "threshold": 39.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 4
+        },
+        {
+          "node": 2,
+          "feature": "reserve_months",
+          "threshold": 3.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 6
+        },
+        {
+          "node": 3,
+          "feature": "arrears_count",
+          "threshold": 3.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 8
+        },
+        {
+          "node": 4,
+          "feature": "reserve_months",
+          "threshold": 8.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 9
+        },
+        {
+          "node": 5,
+          "feature": "payment_burden",
+          "threshold": 28.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 11
+        },
+        {
+          "node": 6,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 13,
+          "no": 14,
+          "missing": 14
+        },
+        {
+          "node": 7,
+          "leaf": -0.06389553844928741
+        },
+        {
+          "node": 8,
+          "leaf": 0.14402806758880615
+        },
+        {
+          "node": 9,
+          "leaf": 0.10251297801733017
+        },
+        {
+          "node": 10,
+          "leaf": -0.01087563019245863
+        },
+        {
+          "node": 11,
+          "leaf": -0.10207830369472504
+        },
+        {
+          "node": 12,
+          "leaf": 0.04772548750042915
+        },
+        {
+          "node": 13,
+          "leaf": -0.13534480333328247
+        },
+        {
+          "node": 14,
+          "leaf": -0.07068315148353577
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "reserve_months",
+          "threshold": 5.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 4
+        },
+        {
+          "node": 2,
+          "feature": "equity_buffer",
+          "threshold": 12.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 5
+        },
+        {
+          "node": 3,
+          "feature": "equity_buffer",
+          "threshold": 9.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 7
+        },
+        {
+          "node": 4,
+          "feature": "payment_burden",
+          "threshold": 41.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 10
+        },
+        {
+          "node": 5,
+          "feature": "reserve_months",
+          "threshold": 13.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 11
+        },
+        {
+          "node": 6,
+          "feature": "payment_burden",
+          "threshold": 21.0,
+          "yes": 13,
+          "no": 14,
+          "missing": 14
+        },
+        {
+          "node": 7,
+          "leaf": 0.07178917527198792
+        },
+        {
+          "node": 8,
+          "leaf": -0.05773445591330528
+        },
+        {
+          "node": 9,
+          "leaf": -0.12236414849758148
+        },
+        {
+          "node": 10,
+          "leaf": -0.055188894271850586
+        },
+        {
+          "node": 11,
+          "leaf": 0.10498218238353729
+        },
+        {
+          "node": 12,
+          "leaf": -0.03374434635043144
+        },
+        {
+          "node": 13,
+          "leaf": -0.1441171020269394
+        },
+        {
+          "node": 14,
+          "leaf": 0.0005479829269461334
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "payment_burden",
+          "threshold": 49.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "arrears_count",
+          "threshold": 2.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "equity_buffer",
+          "threshold": 7.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 5
+        },
+        {
+          "node": 3,
+          "feature": "payment_burden",
+          "threshold": 28.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 8
+        },
+        {
+          "node": 4,
+          "feature": "equity_buffer",
+          "threshold": 28.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 10
+        },
+        {
+          "node": 5,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 12
+        },
+        {
+          "node": 6,
+          "feature": "reserve_months",
+          "threshold": 4.0,
+          "yes": 13,
+          "no": 14,
+          "missing": 14
+        },
+        {
+          "node": 7,
+          "leaf": -0.10620135068893433
+        },
+        {
+          "node": 8,
+          "leaf": -0.04237304627895355
+        },
+        {
+          "node": 9,
+          "leaf": 0.08711644262075424
+        },
+        {
+          "node": 10,
+          "leaf": -0.04032643511891365
+        },
+        {
+          "node": 11,
+          "leaf": 0.0546853244304657
+        },
+        {
+          "node": 12,
+          "leaf": 0.15927636623382568
+        },
+        {
+          "node": 13,
+          "leaf": 0.07382778823375702
+        },
+        {
+          "node": 14,
+          "leaf": -0.05856863409280777
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "equity_buffer",
+          "threshold": 27.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "arrears_count",
+          "threshold": 3.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "reserve_months",
+          "threshold": 3.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 6
+        },
+        {
+          "node": 3,
+          "feature": "payment_burden",
+          "threshold": 49.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 7
+        },
+        {
+          "node": 4,
+          "leaf": 0.20959115028381348
+        },
+        {
+          "node": 5,
+          "feature": "payment_burden",
+          "threshold": 28.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 9
+        },
+        {
+          "node": 6,
+          "feature": "payment_burden",
+          "threshold": 29.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 12
+        },
+        {
+          "node": 7,
+          "leaf": -0.032630804926157
+        },
+        {
+          "node": 8,
+          "leaf": 0.05072178691625595
+        },
+        {
+          "node": 9,
+          "leaf": -0.09591414779424667
+        },
+        {
+          "node": 10,
+          "leaf": 0.039505988359451294
+        },
+        {
+          "node": 11,
+          "leaf": -0.13924700021743774
+        },
+        {
+          "node": 12,
+          "leaf": -0.06765556335449219
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "reserve_months",
+          "threshold": 5.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "reserve_months",
+          "threshold": 9.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 5
+        },
+        {
+          "node": 3,
+          "feature": "equity_buffer",
+          "threshold": 24.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 7
+        },
+        {
+          "node": 4,
+          "feature": "equity_buffer",
+          "threshold": -1.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 10
+        },
+        {
+          "node": 5,
+          "feature": "payment_burden",
+          "threshold": 19.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 12
+        },
+        {
+          "node": 6,
+          "feature": "payment_burden",
+          "threshold": 54.0,
+          "yes": 13,
+          "no": 14,
+          "missing": 14
+        },
+        {
+          "node": 7,
+          "leaf": 0.03891916200518608
+        },
+        {
+          "node": 8,
+          "leaf": -0.07674024254083633
+        },
+        {
+          "node": 9,
+          "leaf": -0.01016499288380146
+        },
+        {
+          "node": 10,
+          "leaf": -0.0918075367808342
+        },
+        {
+          "node": 11,
+          "leaf": -0.05544102564454079
+        },
+        {
+          "node": 12,
+          "leaf": 0.07101517915725708
+        },
+        {
+          "node": 13,
+          "leaf": -0.05038420855998993
+        },
+        {
+          "node": 14,
+          "leaf": 0.06025106459856033
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "reserve_months",
+          "threshold": 13.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "payment_burden",
+          "threshold": 28.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 4
+        },
+        {
+          "node": 2,
+          "feature": "payment_burden",
+          "threshold": 56.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 5
+        },
+        {
+          "node": 3,
+          "feature": "equity_buffer",
+          "threshold": 35.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 7
+        },
+        {
+          "node": 4,
+          "feature": "equity_buffer",
+          "threshold": -4.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 10
+        },
+        {
+          "node": 5,
+          "feature": "reserve_months",
+          "threshold": 16.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 12
+        },
+        {
+          "node": 6,
+          "leaf": 0.026361355558037758
+        },
+        {
+          "node": 7,
+          "leaf": -0.0347718819975853
+        },
+        {
+          "node": 8,
+          "leaf": -0.1402776539325714
+        },
+        {
+          "node": 9,
+          "leaf": 0.08680381625890732
+        },
+        {
+          "node": 10,
+          "leaf": 0.006423556245863438
+        },
+        {
+          "node": 11,
+          "leaf": -0.11008784174919128
+        },
+        {
+          "node": 12,
+          "leaf": -0.02728540264070034
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "payment_burden",
+          "threshold": 28.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 4
+        },
+        {
+          "node": 2,
+          "feature": "arrears_count",
+          "threshold": 3.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 6
+        },
+        {
+          "node": 3,
+          "feature": "equity_buffer",
+          "threshold": 21.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 7
+        },
+        {
+          "node": 4,
+          "feature": "reserve_months",
+          "threshold": 5.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 10
+        },
+        {
+          "node": 5,
+          "feature": "equity_buffer",
+          "threshold": 12.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 11
+        },
+        {
+          "node": 6,
+          "feature": "equity_buffer",
+          "threshold": 25.0,
+          "yes": 13,
+          "no": 14,
+          "missing": 14
+        },
+        {
+          "node": 7,
+          "leaf": -0.06476034969091415
+        },
+        {
+          "node": 8,
+          "leaf": -0.1438560038805008
+        },
+        {
+          "node": 9,
+          "leaf": 0.02723722718656063
+        },
+        {
+          "node": 10,
+          "leaf": -0.046472616493701935
+        },
+        {
+          "node": 11,
+          "leaf": 0.041364237666130066
+        },
+        {
+          "node": 12,
+          "leaf": -0.025180185213685036
+        },
+        {
+          "node": 13,
+          "leaf": 0.16587655246257782
+        },
+        {
+          "node": 14,
+          "leaf": 0.029614437371492386
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "reserve_months",
+          "threshold": 13.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "payment_burden",
+          "threshold": 45.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "payment_burden",
+          "threshold": 56.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 6
+        },
+        {
+          "node": 3,
+          "feature": "equity_buffer",
+          "threshold": 38.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 8
+        },
+        {
+          "node": 4,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 10
+        },
+        {
+          "node": 5,
+          "feature": "reserve_months",
+          "threshold": 16.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 12
+        },
+        {
+          "node": 6,
+          "leaf": 0.01747867278754711
+        },
+        {
+          "node": 7,
+          "leaf": -0.005722024943679571
+        },
+        {
+          "node": 8,
+          "leaf": -0.07465557008981705
+        },
+        {
+          "node": 9,
+          "leaf": 0.00492224982008338
+        },
+        {
+          "node": 10,
+          "leaf": 0.07263557612895966
+        },
+        {
+          "node": 11,
+          "leaf": -0.10172060132026672
+        },
+        {
+          "node": 12,
+          "leaf": -0.016297470778226852
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "reserve_months",
+          "threshold": 2.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 2
+        },
+        {
+          "node": 1,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "equity_buffer",
+          "threshold": -1.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 6
+        },
+        {
+          "node": 3,
+          "feature": "payment_burden",
+          "threshold": 28.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 8
+        },
+        {
+          "node": 4,
+          "feature": "equity_buffer",
+          "threshold": 0.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 9
+        },
+        {
+          "node": 5,
+          "feature": "payment_burden",
+          "threshold": 50.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 12
+        },
+        {
+          "node": 6,
+          "feature": "arrears_count",
+          "threshold": 2.0,
+          "yes": 13,
+          "no": 14,
+          "missing": 13
+        },
+        {
+          "node": 7,
+          "leaf": -0.09075874835252762
+        },
+        {
+          "node": 8,
+          "leaf": 0.05048452317714691
+        },
+        {
+          "node": 9,
+          "leaf": 0.013367053121328354
+        },
+        {
+          "node": 10,
+          "leaf": 0.12185272574424744
+        },
+        {
+          "node": 11,
+          "leaf": -0.0063932365737855434
+        },
+        {
+          "node": 12,
+          "leaf": 0.08263799548149109
+        },
+        {
+          "node": 13,
+          "leaf": -0.04451795667409897
+        },
+        {
+          "node": 14,
+          "leaf": 0.014092343859374523
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "equity_buffer",
+          "threshold": 27.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "arrears_count",
+          "threshold": 3.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "payment_burden",
+          "threshold": 21.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 6
+        },
+        {
+          "node": 3,
+          "feature": "reserve_months",
+          "threshold": 5.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 7
+        },
+        {
+          "node": 4,
+          "leaf": 0.12578779458999634
+        },
+        {
+          "node": 5,
+          "leaf": -0.13168378174304962
+        },
+        {
+          "node": 6,
+          "feature": "reserve_months",
+          "threshold": 11.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 10
+        },
+        {
+          "node": 7,
+          "leaf": 0.03401705250144005
+        },
+        {
+          "node": 8,
+          "leaf": -0.02006087265908718
+        },
+        {
+          "node": 9,
+          "leaf": -0.007447205949574709
+        },
+        {
+          "node": 10,
+          "leaf": -0.08205043524503708
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "payment_burden",
+          "threshold": 28.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 2
+        },
+        {
+          "node": 1,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 6
+        },
+        {
+          "node": 3,
+          "feature": "equity_buffer",
+          "threshold": 21.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 7
+        },
+        {
+          "node": 4,
+          "feature": "reserve_months",
+          "threshold": 2.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 9
+        },
+        {
+          "node": 5,
+          "feature": "equity_buffer",
+          "threshold": 24.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 12
+        },
+        {
+          "node": 6,
+          "feature": "reserve_months",
+          "threshold": 11.0,
+          "yes": 13,
+          "no": 14,
+          "missing": 14
+        },
+        {
+          "node": 7,
+          "leaf": -0.04949779435992241
+        },
+        {
+          "node": 8,
+          "leaf": -0.1293620765209198
+        },
+        {
+          "node": 9,
+          "leaf": 0.07078797370195389
+        },
+        {
+          "node": 10,
+          "leaf": -0.03791080415248871
+        },
+        {
+          "node": 11,
+          "leaf": 0.003845441387966275
+        },
+        {
+          "node": 12,
+          "leaf": -0.0533396452665329
+        },
+        {
+          "node": 13,
+          "leaf": 0.04712030291557312
+        },
+        {
+          "node": 14,
+          "leaf": -0.01508366409689188
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "arrears_count",
+          "threshold": 2.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "payment_burden",
+          "threshold": 49.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 4
+        },
+        {
+          "node": 2,
+          "feature": "payment_burden",
+          "threshold": 20.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 5
+        },
+        {
+          "node": 3,
+          "feature": "reserve_months",
+          "threshold": 13.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 7
+        },
+        {
+          "node": 4,
+          "feature": "equity_buffer",
+          "threshold": 15.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 9
+        },
+        {
+          "node": 5,
+          "leaf": -0.04158402234315872
+        },
+        {
+          "node": 6,
+          "feature": "reserve_months",
+          "threshold": 9.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 11
+        },
+        {
+          "node": 7,
+          "leaf": -0.021950500085949898
+        },
+        {
+          "node": 8,
+          "leaf": -0.08297111839056015
+        },
+        {
+          "node": 9,
+          "leaf": 0.03720506653189659
+        },
+        {
+          "node": 10,
+          "leaf": -0.034578435122966766
+        },
+        {
+          "node": 11,
+          "leaf": 0.07072649896144867
+        },
+        {
+          "node": 12,
+          "leaf": -0.0004443395300768316
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "arrears_count",
+          "threshold": 3.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "reserve_months",
+          "threshold": 13.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "equity_buffer",
+          "threshold": 26.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 6
+        },
+        {
+          "node": 3,
+          "feature": "equity_buffer",
+          "threshold": 14.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 7
+        },
+        {
+          "node": 4,
+          "feature": "payment_burden",
+          "threshold": 52.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 9
+        },
+        {
+          "node": 5,
+          "leaf": 0.10451724380254745
+        },
+        {
+          "node": 6,
+          "leaf": 0.010416428558528423
+        },
+        {
+          "node": 7,
+          "leaf": 0.017202716320753098
+        },
+        {
+          "node": 8,
+          "leaf": -0.02434794418513775
+        },
+        {
+          "node": 9,
+          "leaf": -0.06832405924797058
+        },
+        {
+          "node": 10,
+          "leaf": -0.008933400735259056
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "payment_burden",
+          "threshold": 28.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 2
+        },
+        {
+          "node": 1,
+          "feature": "equity_buffer",
+          "threshold": 35.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "reserve_months",
+          "threshold": 2.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 6
+        },
+        {
+          "node": 3,
+          "feature": "reserve_months",
+          "threshold": 6.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 7
+        },
+        {
+          "node": 4,
+          "leaf": -0.10753219574689865
+        },
+        {
+          "node": 5,
+          "feature": "equity_buffer",
+          "threshold": 6.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 10
+        },
+        {
+          "node": 6,
+          "feature": "equity_buffer",
+          "threshold": 38.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 11
+        },
+        {
+          "node": 7,
+          "leaf": 0.012933552265167236
+        },
+        {
+          "node": 8,
+          "leaf": -0.05782671272754669
+        },
+        {
+          "node": 9,
+          "leaf": 0.0930260494351387
+        },
+        {
+          "node": 10,
+          "leaf": 0.021606333553791046
+        },
+        {
+          "node": 11,
+          "leaf": 0.00595858134329319
+        },
+        {
+          "node": 12,
+          "leaf": -0.05139189213514328
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "payment_burden",
+          "threshold": 28.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 4
+        },
+        {
+          "node": 2,
+          "feature": "payment_burden",
+          "threshold": 21.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 6
+        },
+        {
+          "node": 3,
+          "feature": "payment_burden",
+          "threshold": 19.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 8
+        },
+        {
+          "node": 4,
+          "feature": "reserve_months",
+          "threshold": 6.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 9
+        },
+        {
+          "node": 5,
+          "feature": "equity_buffer",
+          "threshold": 16.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 12
+        },
+        {
+          "node": 6,
+          "feature": "arrears_count",
+          "threshold": 3.0,
+          "yes": 13,
+          "no": 14,
+          "missing": 14
+        },
+        {
+          "node": 7,
+          "leaf": -0.018977103754878044
+        },
+        {
+          "node": 8,
+          "leaf": -0.09454072266817093
+        },
+        {
+          "node": 9,
+          "leaf": 0.013511616736650467
+        },
+        {
+          "node": 10,
+          "leaf": -0.031041953712701797
+        },
+        {
+          "node": 11,
+          "leaf": 0.007984927855432034
+        },
+        {
+          "node": 12,
+          "leaf": -0.11656231433153152
+        },
+        {
+          "node": 13,
+          "leaf": 0.016409633681178093
+        },
+        {
+          "node": 14,
+          "leaf": 0.0756327211856842
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "reserve_months",
+          "threshold": 1.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 2
+        },
+        {
+          "node": 1,
+          "feature": "equity_buffer",
+          "threshold": 2.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 4
+        },
+        {
+          "node": 2,
+          "feature": "equity_buffer",
+          "threshold": -1.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 6
+        },
+        {
+          "node": 3,
+          "leaf": -0.026682429015636444
+        },
+        {
+          "node": 4,
+          "feature": "equity_buffer",
+          "threshold": 15.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 8
+        },
+        {
+          "node": 5,
+          "feature": "payment_burden",
+          "threshold": 49.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 10
+        },
+        {
+          "node": 6,
+          "feature": "payment_burden",
+          "threshold": 58.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 11
+        },
+        {
+          "node": 7,
+          "leaf": 0.1061163991689682
+        },
+        {
+          "node": 8,
+          "leaf": 0.055983345955610275
+        },
+        {
+          "node": 9,
+          "leaf": -0.006662474479526281
+        },
+        {
+          "node": 10,
+          "leaf": 0.060794442892074585
+        },
+        {
+          "node": 11,
+          "leaf": -0.02093791589140892
+        },
+        {
+          "node": 12,
+          "leaf": 0.07551480084657669
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "arrears_count",
+          "threshold": 1.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "equity_buffer",
+          "threshold": 24.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 4
+        },
+        {
+          "node": 2,
+          "feature": "payment_burden",
+          "threshold": 21.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 6
+        },
+        {
+          "node": 3,
+          "feature": "reserve_months",
+          "threshold": 5.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 7
+        },
+        {
+          "node": 4,
+          "feature": "reserve_months",
+          "threshold": 7.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 10
+        },
+        {
+          "node": 5,
+          "feature": "equity_buffer",
+          "threshold": 16.0,
+          "yes": 11,
+          "no": 12,
+          "missing": 12
+        },
+        {
+          "node": 6,
+          "feature": "equity_buffer",
+          "threshold": -9.0,
+          "yes": 13,
+          "no": 14,
+          "missing": 14
+        },
+        {
+          "node": 7,
+          "leaf": 0.01924426481127739
+        },
+        {
+          "node": 8,
+          "leaf": -0.022709835320711136
+        },
+        {
+          "node": 9,
+          "leaf": -0.014647099189460278
+        },
+        {
+          "node": 10,
+          "leaf": -0.07173198461532593
+        },
+        {
+          "node": 11,
+          "leaf": 0.00850288849323988
+        },
+        {
+          "node": 12,
+          "leaf": -0.10735572129487991
+        },
+        {
+          "node": 13,
+          "leaf": 0.0792962834239006
+        },
+        {
+          "node": 14,
+          "leaf": 0.015007772482931614
+        }
+      ],
+      [
+        {
+          "node": 0,
+          "feature": "arrears_count",
+          "threshold": 3.0,
+          "yes": 1,
+          "no": 2,
+          "missing": 1
+        },
+        {
+          "node": 1,
+          "feature": "reserve_months",
+          "threshold": 13.0,
+          "yes": 3,
+          "no": 4,
+          "missing": 3
+        },
+        {
+          "node": 2,
+          "feature": "reserve_months",
+          "threshold": 6.0,
+          "yes": 5,
+          "no": 6,
+          "missing": 5
+        },
+        {
+          "node": 3,
+          "feature": "payment_burden",
+          "threshold": 58.0,
+          "yes": 7,
+          "no": 8,
+          "missing": 7
+        },
+        {
+          "node": 4,
+          "feature": "reserve_months",
+          "threshold": 16.0,
+          "yes": 9,
+          "no": 10,
+          "missing": 10
+        },
+        {
+          "node": 5,
+          "leaf": 0.09412909299135208
+        },
+        {
+          "node": 6,
+          "leaf": 0.021954268217086792
+        },
+        {
+          "node": 7,
+          "leaf": -0.002124380087479949
+        },
+        {
+          "node": 8,
+          "leaf": 0.08207176625728607
+        },
+        {
+          "node": 9,
+          "leaf": -0.05383817479014397
+        },
+        {
+          "node": 10,
+          "leaf": 0.006027208175510168
+        }
+      ]
+    ]
+  }
+}
