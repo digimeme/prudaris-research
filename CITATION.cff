@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Cite this synthetic study and identify the exact release or commit you used."
+title: "Mortgage risk across time"
+type: software
+date-released: 2026-12-05
+authors:
+  - family-names: Simonyan
+    given-names: Vahan
+repository-code: "https://github.com/digimeme/prudaris-research"
+url: "https://www.prudaris.com/research"
+abstract: "A reproducible synthetic study of weight-of-evidence logistic regression and XGBoost on temporally separated mortgage cohorts, with native Excel scoring replication."
+keywords:
+  - credit risk
+  - synthetic data
+  - model validation
+  - logistic regression
+  - XGBoost
+  - Excel

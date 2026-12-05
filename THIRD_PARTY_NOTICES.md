@@ -1,6 +1,6 @@
 # Third-party dependencies
 
-The Python workflow imports separately installed software. The versions below identify the distributions used for the published synthetic run. Each dependency retains its upstream copyright, licence and notices. This repository includes no third-party package source, wheels, executables or bundled fonts.
+The Python workflow imports separately installed software. The versions below identify the distributions used for the published synthetic run. Each dependency retains its upstream copyright, licence and notices. Dependencies are installed separately. The research figures and publications also use the font files listed below.
 
 | Project | Reference version | Upstream licence |
 | --- | --- | --- |
@@ -16,3 +16,9 @@ The Python workflow imports separately installed software. The versions below id
 The native tree model in this repository contains fitted values from the synthetic study. Feature contributions are calculated by XGBoost's built-in TreeSHAP implementation. Installed dependency distributions carry the licences for any components they bundle, including platform-specific numerical libraries.
 
 The workbook uses ordinary Excel formulas. The optional build script requires a separately installed Node.js runtime and authorized access to `@oai/artifact-tool` 2.8.206. The native verification script uses Microsoft Excel 16.x for Windows under the user's Microsoft licence and pywin32 309 for COM automation. Each tool remains subject to its own terms. [Node.js licence and component notices](https://github.com/nodejs/node/blob/main/LICENSE) · [pywin32 309 and PSF licence classification](https://pypi.org/project/pywin32/309/) · [Microsoft licence terms](https://www.microsoft.com/en-us/useterms)
+
+## Fonts and publication production
+
+The bundled Source Sans 3 and Source Serif 4 font files are distributed under the SIL Open Font License 1.1. The unmodified font files retain their upstream copyright and reserved names. Font licences apply independently of the Prudaris demonstration terms. The workbook requests Aptos from the installed Office environment. [Source Sans licence](design/fonts/source-sans-OFL.txt) · [Source Serif licence](design/fonts/source-serif-OFL.txt) · [Pinned upstream files and Git blob identifiers](design/font-sources.json)
+
+The worksheet preview generator optionally calls Poppler’s separately installed `pdftoppm` utility to rasterise native Excel print output. [Poppler project](https://poppler.freedesktop.org/) The technical brochure generator uses a separately installed ReportLab package. [ReportLab licensing](https://www.reportlab.com/dev/about/)

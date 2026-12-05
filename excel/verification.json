@@ -1,7 +1,17 @@
 {
   "scope": "Illustrative synthetic mortgage verification",
   "excel_version": "16.0",
-  "workbook_sha256": "c7561bb66ab60e28b63c7808043e7ef075642aaa075fd76dcd9e9f6a92a45bff",
+  "excel_build": "20625.0",
+  "verified_utc": "2026-12-05T22:04:49+00:00",
+  "runtime": {
+    "numpy": "2.2.2",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.0.5",
+    "pywin32": "309"
+  },
+  "python": "3.12.9",
+  "workbook_sha256": "d8fe285ec85f8d8f3194c0e2034311f544e9e9553fd83d8e805223b4826d82c3",
   "trees": 24,
   "reference_cases": 50,
   "reference_leaf_comparisons": 1200,

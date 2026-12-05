@@ -4,9 +4,6 @@ import argparse
 import json
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
@@ -14,6 +11,7 @@ from sklearn.metrics import brier_score_loss, roc_auc_score, roc_curve
 import xgboost as xgb
 
 from simulate import FEATURES, simulate
+from exhibits import validation_figure
 
 
 REPOSITORY = Path(__file__).resolve().parents[1]
@@ -129,28 +127,6 @@ def validation_tables(data, predictions):
                             "gini": float(2 * auc - 1), "ks": float(np.max(tpr - fpr)),
                             "brier": float(brier_score_loss(y, pred)), "psi_vs_development": float(terms.sum())})
     return metrics, calibration, stability
-
-
-def validation_figure(calibration, importance, output):
-    fig, (ax, drivers) = plt.subplots(1, 2, figsize=(9.2, 3.9), constrained_layout=True)
-    colors = {"logistic": "#755723", "xgboost": "#006c67"}
-    for name, label in [("logistic", "WoE logistic"), ("xgboost", "XGBoost")]:
-        groups = [r for r in calibration if r["model"] == name and r["cohort"] == "test"]
-        ax.plot([100 * r["mean_pd"] for r in groups], [100 * r["observed_rate"] for r in groups],
-                "o-" if name == "xgboost" else "s--", color=colors[name], label=label, markersize=4)
-    limit = max(ax.get_xlim()[1], ax.get_ylim()[1])
-    ax.plot([0, limit], [0, limit], ":", color="#75838b", label="Equality")
-    ax.set(xlim=(0, limit), ylim=(0, limit), xlabel="Mean forecast (%)", ylabel="Realised event rate (%)",
-           title="Calibration in the synthetic test cohort")
-    ax.legend(frameon=False, fontsize=8)
-    ranked = sorted(importance, key=lambda r: r["mean_abs_contribution"])
-    drivers.barh([r["feature"].replace("_", " ") for r in ranked],
-                 [r["mean_abs_contribution"] for r in ranked], color="#176b70")
-    drivers.set(xlabel="Mean absolute contribution (log-odds)", title="What drives the synthetic tree score?")
-    for plot in (ax, drivers):
-        plot.spines[["top", "right"]].set_visible(False)
-    fig.savefig(output / "validation.png", dpi=180)
-    plt.close(fig)
 
 
 def run(output, export_portfolio):

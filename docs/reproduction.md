@@ -28,4 +28,20 @@ python src/run_study.py --output synthetic-run --export-portfolio
 | shap_summary.csv | Test-cohort mean absolute native SHAP margin contributions by predictor. |
 | validation.png | Test calibration and mean absolute margin contributions for the illustrative portfolio. |
 
-The release checks regenerated all ten model and exhibit files in a fresh output directory from a different working directory. Their bytes matched the reference files in the tested environment. The optional complete portfolio contained 18,000 invented records. The unit checks reproduced the split and event counts, bin and grade boundaries, score scaling, reference case margins, grades and leaf assignments, test-cohort SHAP additivity and test Brier score. Floating-point and rendering libraries can produce small differences on other platforms.
+## Independent verification
+
+The pinned study references are in `outputs/`. From the repository root, run the following to compare all nine numerical output files and regenerate the three public charts. Source tables, labels and held-out interpretations are documented in the [figure register](figures/README.md).
+
+```sh
+python tools/compare_run.py outputs synthetic-run
+python src/exhibits.py --source synthetic-run --output synthetic-run/figures
+```
+
+Use the comparison option `--byte-identical` on the pinned reference platform. Other platforms use exact identifiers, counts and text, plus explicit floating-point tolerances (1e-8 absolute or 1e-7 relative). The chart file bytes changed in the design edition. A fresh render with the same fonts and pinned numerical/plotting environment reproduces the new exhibits.
+
+The unit checks cover the chronological split, event counts, bin and grade boundaries, scale, reference margins, leaf assignments, SHAP additivity and Brier score. The separate [native Excel procedure](../excel/README.md) verifies Excel-specific numerical tolerances, every cohort and the final XLSX checksum. The published formula workbook supports offline scoring. Training, SHAP and population monitoring run in Python. Use the optional portfolio-export flag to write the full 18,000 simulated observations locally. The runnable research source is a Python script.
+
+
+## Optional publication build
+
+The [brochure generator](../src/build_brochure.py) uses separately installed ReportLab, the shared fonts, the published model tables and the matching final workbook verification receipt. Install `requirements-publication.txt` and run `python src/build_brochure.py` after completing workbook verification. Review the resulting A4 PDF before staging it for distribution. The core simulation does not import ReportLab.

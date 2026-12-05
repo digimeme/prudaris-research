@@ -10,6 +10,8 @@ import re
 import sys
 import tempfile
 from bisect import bisect_right
+from datetime import datetime, timezone
+from importlib.metadata import version
 from contextlib import contextmanager
 from pathlib import Path
 from zipfile import ZipFile
@@ -53,7 +55,19 @@ def clean_metadata():
         dest = Path(directory) / WORKBOOK.name
         with ZipFile(WORKBOOK) as source, ZipFile(dest, "w") as target:
             for part in source.infolist():
+                # Excel embeds machine-specific printer drivers when it saves a print area.
+                # Keep portable A4 settings and strip only the optional device settings.
+                if part.filename.startswith("xl/printerSettings/"):
+                    continue
                 data = source.read(part)
+                if part.filename.startswith("xl/worksheets/_rels/") and part.filename.endswith(".rels"):
+                    data = re.sub(rb'<Relationship\b[^>]*Type="[^"]*/printerSettings"[^>]*/>', b"", data)
+                    if b"<Relationship " not in data:
+                        continue
+                if part.filename.startswith("xl/worksheets/") and part.filename.endswith(".xml"):
+                    data = re.sub(rb'(<pageSetup\b[^>]*?) r:id="[^"]+"', rb"\1", data)
+                if part.filename == "[Content_Types].xml":
+                    data = re.sub(rb'<Default\b[^>]*ContentType="[^"]*printerSettings"[^>]*/>', b"", data)
                 if part.filename == "xl/workbook.xml":
                     data = re.sub(rb"<mc:AlternateContent[^>]*>(?:(?!</mc:AlternateContent>).)*?<\w+:absPath\s[^>]*?/>.*?</mc:AlternateContent>", b"", data, flags=re.S)
                     data = re.sub(rb"<\w+:absPath\s[^>]*?/>", b"", data)
@@ -65,7 +79,7 @@ def clean_metadata():
     with ZipFile(WORKBOOK) as parts:
         require(parts.testzip() is None, "Bad workbook ZIP")
         for name in parts.namelist():
-            require(not any(x in name.lower() for x in ["externalinks","externallinks","vba","connections","embedding","customxml"]), "Unexpected part "+name)
+            require(not any(x in name.lower() for x in ["externalinks","externallinks","vba","connections","embedding","customxml","printersettings"]), "Unexpected part "+name)
             if name.endswith((".xml", ".rels")):
                 data = parts.read(name)
                 require(not re.search(rb"(?<![A-Za-z])[A-Za-z]:[\\/]|file:///|TargetMode=\"External\"|\\\\[^\s<]+\\", data), "External reference in "+name)
@@ -165,6 +179,26 @@ def batches(excel, book, model, native, records, size):
     return errors, np.concatenate(chunks)
 
 
+def configure_print(book):
+    """Set a finite print area, with repeatable identifiers on wide model sheets."""
+    pages_wide = {"Scorecard": 3, "Tree paths": 4, "Leaf weights": 4, "Results": 2}
+    for sheet in book.Worksheets:
+        # Search formulas and values. Formatted but unused cells do not extend the printout.
+        last_row = sheet.Cells.Find("*", LookIn=-4123, SearchOrder=1, SearchDirection=2).Row
+        last_col = sheet.Cells.Find("*", LookIn=-4123, SearchOrder=2, SearchDirection=2).Column
+        setup = sheet.PageSetup
+        setup.PrintArea = sheet.Range(sheet.Cells(2, 2), sheet.Cells(last_row, last_col)).Address
+        setup.Orientation = 2
+        setup.PaperSize = 9  # xlPaperA4
+        setup.Zoom = False
+        setup.FitToPagesWide = pages_wide.get(sheet.Name, 1)
+        setup.FitToPagesTall = False
+        setup.PrintTitleRows = "$6:$6" if sheet.Name != "Overview" else ""
+        setup.PrintTitleColumns = "$B:$B" if sheet.Name in pages_wide else ""
+        setup.LeftFooter = "Prudaris Research  |  Synthetic mortgages"
+        setup.RightFooter = "&A  |  &P / &N"
+
+
 def verify(full, refresh):
     model = json.loads((OUT / "model.json").read_text(encoding="utf-8"))
     with (OUT / "reference_cases.csv").open(newline="", encoding="utf-8") as stream:
@@ -174,6 +208,7 @@ def verify(full, refresh):
     if refresh:
         with excel_book(False) as (excel, book):
             excel.CalculateFullRebuild()
+            configure_print(book)
             book.Worksheets("Overview").Activate()
             book.Save()
         clean_metadata()
@@ -189,6 +224,9 @@ def verify(full, refresh):
         probes = boundary_cases(model)
         boundary_errors, _ = batches(excel, book, model, native, probes, len(records))
         receipt = dict(scope="Illustrative synthetic mortgage verification", excel_version=str(excel.Version),
+                       excel_build=str(excel.Build), verified_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                       runtime={k: version(k) for k in ("numpy","pandas","scikit-learn","xgboost","pywin32")},
+                       python=sys.version.split()[0],
                        workbook_sha256=hashlib.sha256(WORKBOOK.read_bytes()).hexdigest(), trees=len(model["booster"]["trees"]),
                        reference_cases=len(records), reference_leaf_comparisons=len(records)*len(model["booster"]["trees"]),
                        tolerances=LIMITS, reference_max_absolute_error=errors, reference_metrics=expected,
@@ -225,5 +263,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     result = json.dumps(verify(args.full, args.refresh), indent=2, allow_nan=False)
     if args.receipt:
-        args.receipt.write_text(result+"\n", encoding="utf-8")
+        args.receipt.write_bytes((result+"\n").encode("utf-8"))
     print(result)
