@@ -1,0 +1,42 @@
+[
+  {
+    "upstream": "https://raw.githubusercontent.com/adobe-fonts/source-serif/80d3f8894c09c937bebfa9011247d2e1c79fd6f4/LICENSE.md",
+    "file": "source-serif-OFL.txt",
+    "git_blob": "5871e1f3d1b3362453b3a1f6c493fbefdbd3dcf3"
+  },
+  {
+    "upstream": "https://raw.githubusercontent.com/adobe-fonts/source-serif/80d3f8894c09c937bebfa9011247d2e1c79fd6f4/TTF/SourceSerif4-Regular.ttf",
+    "file": "SourceSerif4-Regular.ttf",
+    "git_blob": "964a2bf8934182485cf4e2348c8443091739334f"
+  },
+  {
+    "upstream": "https://raw.githubusercontent.com/adobe-fonts/source-serif/80d3f8894c09c937bebfa9011247d2e1c79fd6f4/WOFF2/TTF/SourceSerif4-Regular.ttf.woff2",
+    "file": "SourceSerif4-Regular.woff2",
+    "git_blob": "0263fc304226d90e224e53053855ad138303b70b"
+  },
+  {
+    "upstream": "https://raw.githubusercontent.com/adobe-fonts/source-sans/87b37a2daaed80fcb8e8ccb0085c4d72ddade12e/LICENSE.md",
+    "file": "source-sans-OFL.txt",
+    "git_blob": "22c601b82f29fc6bb801445098c9f23ffdca4f94"
+  },
+  {
+    "upstream": "https://raw.githubusercontent.com/adobe-fonts/source-sans/87b37a2daaed80fcb8e8ccb0085c4d72ddade12e/TTF/SourceSans3-Regular.ttf",
+    "file": "SourceSans3-Regular.ttf",
+    "git_blob": "c5dd0b88cc8ff4edd7ebdcefee0290df15529657"
+  },
+  {
+    "upstream": "https://raw.githubusercontent.com/adobe-fonts/source-sans/87b37a2daaed80fcb8e8ccb0085c4d72ddade12e/TTF/SourceSans3-Semibold.ttf",
+    "file": "SourceSans3-Semibold.ttf",
+    "git_blob": "4aff9a3aea9b5f1e746f03ed40e1b293740dc8a2"
+  },
+  {
+    "upstream": "https://raw.githubusercontent.com/adobe-fonts/source-sans/87b37a2daaed80fcb8e8ccb0085c4d72ddade12e/WOFF2/TTF/SourceSans3-Regular.ttf.woff2",
+    "file": "SourceSans3-Regular.woff2",
+    "git_blob": "e2401aa9f8a0eb98127e5435ac069d499600f6e9"
+  },
+  {
+    "upstream": "https://raw.githubusercontent.com/adobe-fonts/source-sans/87b37a2daaed80fcb8e8ccb0085c4d72ddade12e/WOFF2/TTF/SourceSans3-Semibold.ttf.woff2",
+    "file": "SourceSans3-Semibold.woff2",
+    "git_blob": "a9aced0785d99c36eb13deae776e4297415999e7"
+  }
+]

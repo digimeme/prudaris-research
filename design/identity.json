@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "brand": "Prudaris Risk Advisory",
+  "colors": {
+    "navy": "#102F47",
+    "teal": "#006E71",
+    "ink": "#182E3B",
+    "muted": "#465D68",
+    "line": "#C9D6D8",
+    "paper": "#F1F6F6",
+    "white": "#FFFFFF",
+    "amber": "#976016"
+  },
+  "typography": {
+    "heading": "Source Serif 4",
+    "body": "Source Sans 3",
+    "office": "Aptos",
+    "headingFallback": [
+      "Georgia",
+      "Times New Roman",
+      "serif"
+    ],
+    "bodyFallback": [
+      "Segoe UI",
+      "Arial",
+      "sans-serif"
+    ]
+  },
+  "series": {
+    "logistic": {
+      "color": "navy",
+      "marker": "circle",
+      "line": "solid"
+    },
+    "xgboost": {
+      "color": "teal",
+      "marker": "square",
+      "line": "dashed"
+    },
+    "observed": {
+      "color": "amber",
+      "marker": "triangle",
+      "line": "dotted"
+    }
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    40,
+    48,
+    64
+  ],
+  "radius": {
+    "control": 4,
+    "panel": 6
+  },
+  "targets": {
+    "touch": 44,
+    "measure": "68ch"
+  }
+}

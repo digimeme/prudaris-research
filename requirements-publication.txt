@@ -1,0 +1,2 @@
+# Optional reproduction of the technical brochure
+reportlab==4.4.9
