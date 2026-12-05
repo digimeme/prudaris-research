@@ -54,6 +54,8 @@ def pack(ref,destination):
     with ZipFile(temp,"w") as output:
         for n,b in files.items():
             item=ZipInfo(n, (2026,12,5,0,0,0))
+            # Keep the existing Windows ZIP format reproducible from Unix builders.
+            item.create_system=0
             item.external_attr=0o100644<<16
             output.writestr(item,b,compress_type=ZIP_DEFLATED,compresslevel=9)
     with ZipFile(temp) as output:
