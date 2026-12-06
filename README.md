@@ -1,10 +1,12 @@
-# Mortgage risk across time
+# Prudaris Research
 
-Prudaris Research · Synthetic mortgage modelling
+Vahan Simonyan’s independent research on mortgage servicing remains private. This repository contains his public synthetic modelling demonstration.
 
-**Two models. One Excel workbook.** Trace logistic scorecard arithmetic and XGBoost tree paths using ordinary Excel formulas. No macros or Python are required to recalculate the distributed workbook.
+## Mortgage risk across time
 
-[Download the Excel workbook](excel/synthetic_verification.xlsx?raw=1) · [Read the technical brochure](docs/technical-brochure.pdf) · [Explore Prudaris Research](https://www.prudaris.com/research)
+Trace a logistic scorecard and XGBoost tree paths in Excel. Every mortgage in this demonstration is simulated. The workbook recalculates with ordinary Excel formulas.
+
+[Download the Excel workbook](excel/synthetic_verification.xlsx?raw=1) · [Read the technical brochure](docs/technical-brochure.pdf) · [Explore the synthetic study](https://www.prudaris.com/synthetic-mortgage-study) · [Excel Model Replication Lab](https://www.prudaris.com/excel-model-replication-lab)
 
 ### Quick start in Excel
 
@@ -36,7 +38,7 @@ The generator reads no portfolio files. It creates 18,000 fictional observations
 | Resource | Contents |
 | --- | --- |
 | [Formula workbook](excel/synthetic_verification.xlsx) and [technical brochure](docs/technical-brochure.pdf) | Follow the fitted scoring arithmetic and read the illustrated study. |
-| [Output files](outputs) and [Prudaris Research](https://www.prudaris.com/research) | Full model exports, interactive examples and research downloads. |
+| [Output files](outputs) and [synthetic study](https://www.prudaris.com/synthetic-mortgage-study) | Full model exports, interactive examples and research downloads. |
 | [Methodology](docs/methodology.md) | Outcome law, chronology, missing values, WoE, model parameters, grading and TreeSHAP. |
 | [Reproduction guide](docs/reproduction.md) | Pinned environment, numerical checks, file formats and exhibit generation. |
 | [Reference cases](outputs/reference_cases.csv) | Fifty cases with scores, grades and terminal nodes. |
@@ -47,4 +49,4 @@ The generator reads no portfolio files. It creates 18,000 fictional observations
 
 Cite Vahan Simonyan, *Mortgage risk across time*, Prudaris Research, with the exact Git commit or release identifier used. [Machine-readable citation](CITATION.cff)
 
-The demonstration licence permits local evaluation, teaching and independent verification. Contact Prudaris for commercial integration or other redistribution. [Demonstration terms](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+The repository licence covers the original synthetic models, code, workbook and documentation published here. It permits local evaluation, teaching and independent verification. Contact Prudaris for commercial integration or other redistribution. Third-party software and fonts retain their own licences. [Demonstration terms](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
